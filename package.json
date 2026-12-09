@@ -1,0 +1,21 @@
+{
+  "name": "headless-contentmodel-helpers",
+  "version": "0.1.0",
+  "private": true,
+  "description": "CLI helpers for code-authored Storyblok and Contentful content models: push, field-level push, diff, pull.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "prettier": "^3.0.0",
+    "typescript": "^5.9.0",
+    "vitest": "^4.1.11"
+  },
+}
