@@ -1,6 +1,6 @@
 {
   "name": "headless-contentmodel-helpers",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "CLI helpers for code-authored Storyblok and Contentful content models: push, field-level push, diff, pull.",
   "type": "module",
   "repository": {
