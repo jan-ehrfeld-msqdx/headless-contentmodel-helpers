@@ -113,6 +113,41 @@ const selected = only.length ? codeComponents.filter((c) => only.includes(c.name
 
 Load them from the project's `.env` with `node --env-file-if-exists=.env`.
 
+## Contentful
+
+Extracted from `adac-nordrhein-frontend`. Same conventions: run with `node` from the project root.
+Needs `CONTENTFUL_SPACE_ID`, `CONTENTFUL_ENVIRONMENT` and `CONTENTFUL_MANAGEMENT_TOKEN`
+(Management API; `pull` and `push` need write-capable tokens).
+
+| Script                      | What it does                                                                                                       |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `src/contentful/validate.ts` | Checks the code-defined content model for mistakes (offline).                                                     |
+| `src/contentful/diff.ts`     | Read-only diff of code vs. space. `--check` exits 1 on drift (CI).                                                |
+| `src/contentful/push.ts`     | Pushes content types (never deletes). `--dry-run` previews, names scope the push, `--yes` skips the prompt.       |
+| `src/contentful/pull.ts`     | Generates TypeScript types with `cf-content-types-generator` into `CONTENTFUL_TYPES_DIR`.                         |
+
+```json
+{
+  "contentful:validate": "node ../helpers/src/contentful/validate.ts",
+  "contentful:diff": "node --env-file=.env ../helpers/src/contentful/diff.ts",
+  "contentful:pull": "node --env-file=.env ../helpers/src/contentful/pull.ts",
+  "contentful:push": "node --env-file=.env ../helpers/src/contentful/push.ts"
+}
+```
+
+The project keeps its model; paths resolve from the working directory. `CONTENTFUL_MODEL_DIR`
+(default `src/contentful`) must contain:
+
+| File                      | Must provide                                                                                       |
+| ------------------------- | -------------------------------------------------------------------------------------------------- |
+| `registry.ts`             | `registry`: the code-defined content types (each with an `id`).                                    |
+| `content-model/fields.ts` | `toContentful(entry)`.                                                                             |
+| `tooling/diff.ts`         | `diffContentTypes`, `formatDiff`, `hasDrift`, `hasErrors`, `mergeControls`, `mergeForPush`.        |
+| `tooling/validate.ts`     | `dependencyOrder`, `validateRegistry`.                                                             |
+
+Other variables: `CONTENTFUL_TYPES_DIR` (default `src/contentful/types`, used by `pull`). Seeding
+example content stays in the project.
+
 ## Development
 
 ```
