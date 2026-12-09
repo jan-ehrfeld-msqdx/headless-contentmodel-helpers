@@ -26,7 +26,8 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
-    "prepare": "npm run build",
+    "preversion": "npm run build",
+    "version": "git add dist",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "format": "prettier --write ."

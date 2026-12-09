@@ -150,14 +150,15 @@ example content stays in the project.
 
 ## Install in a project
 
-Install straight from git (colleagues need read access to the repo). `prepare` compiles the
-package on install, so no clone or build is needed:
+Install straight from git (colleagues need read access to the repo). The compiled `dist/` is
+committed (newer npm versions block install-time build scripts such as `prepare` for git
+dependencies), so no clone or build is needed:
 
 ```
 npm i -D github:jan-ehrfeld-msqdx/headless-contentmodel-helpers#v0.1.0
 ```
 
-Pin a tag for reproducible installs. To pick up changes: push, tag (`npm version patch && git push --follow-tags`), then in the
+Pin a tag for reproducible installs. To release: `npm version patch` (builds, stages `dist/`, commits and tags), then `git push --follow-tags`. Then in the
 consumer bump the `#tag` and run `npm i`, or use `#main` and `npm update headless-contentmodel-helpers`.
 
 Binaries: `storyblok-push`, `storyblok-push-fields`, `storyblok-diff`, `storyblok-pull`,
@@ -181,7 +182,7 @@ below that read `../helpers/src/<x>.ts` map to `node_modules/headless-contentmod
 npm install
 npm test              # vitest
 npm run typecheck     # tsc --noEmit
-npm run build         # tsc -> dist/ (also runs on install via `prepare`)
+npm run build         # tsc -> dist/ (committed; `npm version` rebuilds it)
 npm run format        # prettier
 ```
 
