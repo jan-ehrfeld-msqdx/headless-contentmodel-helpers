@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
@@ -32,4 +33,6 @@ await runCommand(
   `npx --yes storyblok ts generate --verbose --strict --type-prefix Storyblok --space ${space}`,
 );
 
-await runCommand(`node "${fileURLToPath(new URL('./writeTypesIndex.ts', import.meta.url))}"`);
+// Sibling script: `.ts` when run from source, `.js` when run from the compiled package.
+const ext = import.meta.url.endsWith('.ts') ? 'ts' : 'js';
+await runCommand(`node "${fileURLToPath(new URL(`./writeTypesIndex.${ext}`, import.meta.url))}"`);

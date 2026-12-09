@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 // Pushes the code-defined content model to Contentful. Never deletes content types or fields.
 //
 // Pass `--dry-run` to print the diff without applying it. Pass component names

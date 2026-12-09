@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 // Checks the code-defined content model for mistakes. Needs no network access.
 import { loadModel } from "./project.ts";
 

@@ -148,22 +148,46 @@ The project keeps its model; paths resolve from the working directory. `CONTENTF
 Other variables: `CONTENTFUL_TYPES_DIR` (default `src/contentful/types`, used by `pull`). Seeding
 example content stays in the project.
 
+## Install in a project
+
+Install straight from git (colleagues need read access to the repo). `prepare` compiles the
+package on install, so no clone or build is needed:
+
+```
+npm i -D github:jan-ehrfeld-msqdx/headless-contentmodel-helpers#v0.1.0
+```
+
+Pin a tag for reproducible installs. To pick up changes: push, tag (`npm version patch && git push --follow-tags`), then in the
+consumer bump the `#tag` and run `npm i`, or use `#main` and `npm update headless-contentmodel-helpers`.
+
+Binaries: `storyblok-push`, `storyblok-push-fields`, `storyblok-diff`, `storyblok-pull`,
+`storyblok-types`, `contentful-validate`, `contentful-diff`, `contentful-pull`, `contentful-push`.
+Consumer `package.json` scripts (`.env` loading via `--env-file`, so call the compiled file):
+
+```json
+{
+  "storyblok:push": "node --env-file-if-exists=.env node_modules/headless-contentmodel-helpers/dist/storyblok/pushSchema.js",
+  "storyblok:diff": "node --env-file-if-exists=.env node_modules/headless-contentmodel-helpers/dist/storyblok/diffComponents.js",
+  "contentful:diff": "node --env-file=.env node_modules/headless-contentmodel-helpers/dist/contentful/diff.js"
+}
+```
+
+(Or `"storyblok:diff": "storyblok-diff"` if the env vars are already set.) The paths in the examples
+below that read `../helpers/src/<x>.ts` map to `node_modules/headless-contentmodel-helpers/dist/<x>.js`.
+
 ## Development
 
 ```
 npm install
 npm test              # vitest
 npm run typecheck     # tsc --noEmit
+npm run build         # tsc -> dist/ (also runs on install via `prepare`)
 npm run format        # prettier
 ```
 
-## Turning this into a published package
+## Package notes
 
-Not done yet, and needed before it can be installed from a registry:
-
-- **Compile to JavaScript.** Node refuses to type-strip `.ts` files inside `node_modules`, so a
-  published package must ship `.js` (build with `tsc`, `rewriteRelativeImportExtensions` is already
-  enabled) plus `bin` entries (for example `storyblok-push`, `storyblok-push-fields`, …).
+- Ships compiled JS in `dist/` (Node refuses to type-strip `.ts` inside `node_modules`). The
+  project's own model files (`.ts`) are still loaded from the working directory.
 - **Region.** The CLI login uses `--region eu` and the Management API calls use
   `mapi.storyblok.com`; both would need a configurable region for other spaces.
-- Remove `"private": true` and set a registry/scope.

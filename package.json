@@ -1,13 +1,32 @@
 {
   "name": "headless-contentmodel-helpers",
   "version": "0.1.0",
-  "private": true,
   "description": "CLI helpers for code-authored Storyblok and Contentful content models: push, field-level push, diff, pull.",
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jan-ehrfeld-msqdx/headless-contentmodel-helpers.git"
+  },
+  "files": [
+    "dist"
+  ],
+  "bin": {
+    "storyblok-push": "dist/storyblok/pushSchema.js",
+    "storyblok-push-fields": "dist/storyblok/pushFields.js",
+    "storyblok-diff": "dist/storyblok/diffComponents.js",
+    "storyblok-pull": "dist/storyblok/pullComponents.js",
+    "storyblok-types": "dist/storyblok/writeTypesIndex.js",
+    "contentful-validate": "dist/contentful/validate.js",
+    "contentful-diff": "dist/contentful/diff.js",
+    "contentful-pull": "dist/contentful/pull.js",
+    "contentful-push": "dist/contentful/push.js"
+  },
   "engines": {
     "node": ">=22.18"
   },
   "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepare": "npm run build",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "format": "prettier --write ."

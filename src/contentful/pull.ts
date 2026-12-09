@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 // Pull the current content model from Contentful and regenerate TypeScript types.
 //
 // Fetches all content types from the Contentful Management API and generates TypeScript type

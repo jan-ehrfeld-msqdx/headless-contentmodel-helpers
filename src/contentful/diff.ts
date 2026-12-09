@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 // Compares the code-defined content model with the Contentful space (read-only).
 // --check: exit 1 if the space differs from the code (for CI).
 import { fetchRemoteContentTypes, fetchRemoteControls, flag, managementClient } from "./client.ts";
