@@ -19,7 +19,8 @@
     "contentful-validate": "dist/contentful/validate.js",
     "contentful-diff": "dist/contentful/diff.js",
     "contentful-pull": "dist/contentful/pull.js",
-    "contentful-push": "dist/contentful/push.js"
+    "contentful-push": "dist/contentful/push.js",
+    "contentful-seed": "dist/contentful/seed.js"
   },
   "engines": {
     "node": ">=22.18"

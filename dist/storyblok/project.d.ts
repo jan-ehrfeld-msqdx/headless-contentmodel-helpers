@@ -13,8 +13,10 @@ export declare const schemaDir: string;
 export declare const storyblokDir: string;
 /** Entry file as the Storyblok CLI expects it: relative to the project root, forward slashes. */
 export declare const entryFile: string;
+/** Fails early when `schema.ts`, the entry file of `storyblok schema push`, does not exist. */
+export declare const requireEntryFile: () => string;
 export declare const loadCodeComponents: () => Promise<SbComponent[]>;
-/** The merged registry (`components.ts`): pulled snapshot ⊕ code-owned, plus the code-owned names. */
+/** The merged registry (`components.ts`): pulled snapshot ? code-owned, plus the code-owned names. */
 export declare const loadComponentsRegistry: () => Promise<{
     codeComponents: SbComponent[];
     codeComponentNames: ReadonlySet<string>;

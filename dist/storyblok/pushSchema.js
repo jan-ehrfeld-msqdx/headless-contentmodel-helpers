@@ -2,7 +2,7 @@
 import { spawn } from 'node:child_process';
 import { createInterface } from 'node:readline/promises';
 import { styleText, stripVTControlCharacters } from 'node:util';
-import { entryFile, loadCodeComponents } from "./project.js";
+import { entryFile, loadCodeComponents, requireEntryFile } from "./project.js";
 import { findPreviewTmplDrift } from "./previewTmplDrift.js";
 /**
  * Log in and push the code-authored block schema with `storyblok schema push`
@@ -22,6 +22,7 @@ import { findPreviewTmplDrift } from "./previewTmplDrift.js";
  * scoped components.
  */
 const ENTRY_FILE = entryFile;
+requireEntryFile();
 const codeComponents = await loadCodeComponents();
 /** Runs a command with inherited stdio; `capture` also tees stdout and stderr (keeping colors) into the result;
  * the CLI prints its diff to stderr. */

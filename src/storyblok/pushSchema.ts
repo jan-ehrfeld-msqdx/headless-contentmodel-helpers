@@ -3,7 +3,7 @@ import { spawn } from 'node:child_process';
 import { createInterface } from 'node:readline/promises';
 import { styleText, stripVTControlCharacters } from 'node:util';
 
-import { entryFile, loadCodeComponents } from './project.ts';
+import { entryFile, loadCodeComponents, requireEntryFile } from './project.ts';
 import { findPreviewTmplDrift, type PreviewTmplDrift } from './previewTmplDrift.ts';
 
 /**
@@ -24,6 +24,7 @@ import { findPreviewTmplDrift, type PreviewTmplDrift } from './previewTmplDrift.
  * scoped components.
  */
 const ENTRY_FILE = entryFile;
+requireEntryFile();
 const codeComponents = await loadCodeComponents();
 
 /** Runs a command with inherited stdio; `capture` also tees stdout and stderr (keeping colors) into the result;

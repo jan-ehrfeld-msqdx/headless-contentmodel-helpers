@@ -125,6 +125,7 @@ Needs `CONTENTFUL_SPACE_ID`, `CONTENTFUL_ENVIRONMENT` and `CONTENTFUL_MANAGEMENT
 | `src/contentful/diff.ts`     | Read-only diff of code vs. space. `--check` exits 1 on drift (CI).                                                |
 | `src/contentful/push.ts`     | Pushes content types (never deletes). `--dry-run` previews, names scope the push, `--yes` skips the prompt.       |
 | `src/contentful/pull.ts`     | Generates TypeScript types with `cf-content-types-generator` into `CONTENTFUL_TYPES_DIR`.                         |
+| `src/contentful/seed.ts`     | Deletes everything tagged with the seed tag, then recreates the project's demo assets and entries.                |
 
 ```json
 {
@@ -144,9 +145,10 @@ The project keeps its model; paths resolve from the working directory. `CONTENTF
 | `content-model/fields.ts` | `toContentful(entry)`.                                                                             |
 | `tooling/diff.ts`         | `diffContentTypes`, `formatDiff`, `hasDrift`, `hasErrors`, `mergeControls`, `mergeForPush`.        |
 | `tooling/validate.ts`     | `dependencyOrder`, `validateRegistry`.                                                             |
+| `seed.ts` (seed only)     | `seedTag`, `loadSeed()` returning `{ assets, entries }` (asset `file` paths are relative to the project root). |
 
-Other variables: `CONTENTFUL_TYPES_DIR` (default `src/contentful/types`, used by `pull`). Seeding
-example content stays in the project.
+Other variables: `CONTENTFUL_TYPES_DIR` (default `src/contentful/types`, used by `pull`). The seed
+content itself stays in the project; run `push` before `seed`.
 
 ## Install in a project
 
@@ -162,7 +164,8 @@ Pin a tag for reproducible installs. To release: `npm version patch` (builds, st
 consumer bump the `#tag` and run `npm i`, or use `#main` and `npm update headless-contentmodel-helpers`.
 
 Binaries: `storyblok-push`, `storyblok-push-fields`, `storyblok-diff`, `storyblok-pull`,
-`storyblok-types`, `contentful-validate`, `contentful-diff`, `contentful-pull`, `contentful-push`.
+`storyblok-types`, `contentful-validate`, `contentful-diff`, `contentful-pull`, `contentful-push`,
+`contentful-seed`.
 Consumer `package.json` scripts (`.env` loading via `--env-file`, so call the compiled file):
 
 ```json
